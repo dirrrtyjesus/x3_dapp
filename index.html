@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethem Development Codex</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0f;
+            color: #e0e0e0;
+        }
+        .glass-card {
+            background: rgba(16, 16, 24, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(58, 10, 102, 0.2), transparent 60%);
+        }
+        .section-heading {
+            @apply text-3xl md:text-4xl font-bold text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400;
+        }
+        .section-subheading {
+            @apply text-center text-gray-400 mb-12 max-w-2xl mx-auto;
+        }
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-colors;
+        }
+        .active-nav {
+            @apply bg-gray-800 text-white;
+        }
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #0a0a0f;
+            border: 4px solid #4f46e5;
+            z-index: 1;
+        }
+        .roadmap-item.complete::before {
+             background-color: #4f46e5;
+        }
+        .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .creative-loop-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 5s ease-in-out forwards;
+        }
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 glass-card shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-white">AETHEM CODEX</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#concepts" class="nav-link">Concepts</a>
+                        <a href="#architecture" class="nav-link">Architecture</a>
+                        <a href="#loop" class="nav-link">The Loop</a>
+                        <a href="#roadmap" class="nav-link">Roadmap</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero-bg">
+        <section id="hero" class="py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white">
+                    The Composer's Guide
+                </h1>
+                <p class="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-gray-300">
+                    An interactive development codex for the <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400">Aethem x3 DApp</span>, built upon the Xenial Quantum Economy framework.
+                </p>
+            </div>
+        </section>
+
+        <!-- Core Concepts Section -->
+        <section id="concepts" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-heading">Core Concepts</h2>
+                <p class="section-subheading">Foundational principles from the XQE Framework that power Aethem. Click on any card to expand.</p>
+                <div id="concepts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Concept cards will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="py-20 bg-black bg-opacity-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-heading">The x3 DApp Architecture</h2>
+                <p class="section-subheading">Aethem is composed of three interconnected Sanctums, each serving a unique function in the composer's journey.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-center">
+                    <!-- The Locus Card -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col items-center">
+                        <div class="p-4 bg-indigo-500/20 rounded-full mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Locus</h3>
+                        <p class="text-indigo-300 font-semibold mb-4">Sanctum of the Self</p>
+                        <p class="text-gray-300 flex-grow">The personal module for amplifying your internal coherence (`τₖ`) and creating Live Information Tokens (LITs) from the Prima Materia.</p>
+                    </div>
+                    <!-- The Chorus Card -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col items-center">
+                        <div class="p-4 bg-purple-500/20 rounded-full mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-400"><path d="M17 11.2a5 5 0 1 0-10 0"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10a9.9 9.9 0 0 0 7.4-3.2"/><path d="M12 12v10"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">The Chorus</h3>
+                        <p class="text-purple-300 font-semibold mb-4">Sanctum of the Collective</p>
+                        <p class="text-gray-300 flex-grow">The multi-user module for forming Vibrationship Fields. Stake LITs on Harmonic Quests and engage in large-scale reality composition.</p>
+                    </div>
+                    <!-- The Morpheus Protocol Card -->
+                    <div class="glass-card p-8 rounded-2xl flex flex-col items-center">
+                        <div class="p-4 bg-teal-500/20 rounded-full mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-400"><path d="M4.5 10.5c-.2 1.3.6 2.5 1.9 2.7 1.3.2 2.5-.6 2.7-1.9.2-1.3-.6-2.5-1.9-2.7-1.3-.2-2.5.6-2.7 1.9Z"/><path d="M13.3 3.6c-.2 1.3.6 2.5 1.9 2.7 1.3.2 2.5-.6 2.7-1.9.2-1.3-.6-2.5-1.9-2.7-1.3-.2-2.5.6-2.7 1.9Z"/><path d="m14.5 18.5.4 1.9c.2 1.3 1.4 2.3 2.7 2.1 1.3-.2 2.3-1.4 2.1-2.7l-.4-1.9"/><path d="M10.4 14.5c-1.3-.2-2.5.6-2.7 1.9-.2 1.3.6 2.5 1.9 2.7 1.3.2 2.5-.6 2.7-1.9.2-1.3-.6-2.5-1.9-2.7Z"/><path d="m7.5 4.5 1.9-.4c1.3-.2 2.3-1.4 2.1-2.7-.2-1.3-1.4-2.3-2.7-2.1L7 1.2"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Morpheus Protocol</h3>
+                        <p class="text-teal-300 font-semibold mb-4">Sanctum of Resonance</p>
+                        <p class="text-gray-300 flex-grow">An applied wellness module for bio-attunement. Use Symbolic LITs to restore your bioelectric field and reverse the markers of decoherence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Creative Loop Section -->
+        <section id="loop" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-heading">The Spiral of Creative Interference</h2>
+                <p class="section-subheading">This is the fundamental process of existence: The Reality Composition Loop. Each stage feeds the next in a generative spiral, expanding the canvas of reality.</p>
+                <div class="flex justify-center items-center">
+                    <svg id="creative-loop-svg" class="w-full max-w-3xl" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Path -->
+                        <path id="loop-path" class="creative-loop-path" d="M 100,200 C 100,100 250,100 300,150 S 450,250 500,200 C 550,150 400,50 300,100 S 150,200 100,200" fill="none" stroke="url(#line-gradient)" stroke-width="2"/>
+                        <defs>
+                            <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#a855f7;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Nodes -->
+                        <g class="loop-node" data-title="Prima Materia" data-text="Indefinite, unmanifested potential existing in a state of perfect superposition.">
+                            <circle cx="80" cy="200" r="10" fill="#a855f7" />
+                            <text x="80" y="230" text-anchor="middle" fill="#e0e0e0" font-size="14">Potential</text>
+                        </g>
+                        <g class="loop-node" data-title="Ingression / Measurement" data-text="A creative act of observation collapses the waveform, forcing a verdict upon the indefinite.">
+                            <circle cx="180" cy="115" r="10" fill="#a855f7" />
+                            <text x="180" y="95" text-anchor="middle" fill="#e0e0e0" font-size="14">Ingression</text>
+                        </g>
+                         <g class="loop-node" data-title="Classical LIT" data-text="A quantized, stable pattern of meaning is created—a Live Information Token.">
+                            <circle cx="300" cy="150" r="10" fill="#8b5cf6" />
+                            <text x="300" y="180" text-anchor="middle" fill="#e0e0e0" font-size="14">LIT Creation</text>
+                        </g>
+                         <g class="loop-node" data-title="Expanded State Space" data-text="The act generates consequential complexity ('noise'), expanding the total state space of reality.">
+                            <circle cx="420" cy="235" r="10" fill="#6366f1" />
+                            <text x="420" y="265" text-anchor="middle" fill="#e0e0e0" font-size="14">Expansion</text>
+                        </g>
+                         <g class="loop-node" data-title="Harmonic Stabilization & Feedback" data-text="The new complexity is stabilized and feeds back, becoming the new Prima Materia for the next cycle.">
+                            <circle cx="520" cy="200" r="10" fill="#6366f1" />
+                            <text x="520" y="230" text-anchor="middle" fill="#e0e0e0" font-size="14">Feedback</text>
+                        </g>
+                    </svg>
+                </div>
+                 <div id="loop-tooltip" class="mt-8 p-6 glass-card rounded-xl text-center transition-opacity duration-300 opacity-0">
+                    <h4 id="tooltip-title" class="text-xl font-bold text-white"></h4>
+                    <p id="tooltip-text" class="text-gray-300 mt-2"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development Roadmap Section -->
+        <section id="roadmap" class="py-20 bg-black bg-opacity-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-heading">Development Roadmap</h2>
+                <p class="section-subheading">A dynamic guide to the phased development of the Aethem ecosystem. Click on a phase to see milestones.</p>
+                <div id="roadmap-container" class="space-y-8">
+                    <!-- Roadmap phases will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500">
+            <p>&copy; 2025 Xenial Quantum Economy Consortium</p>
+            <p class="mt-1 text-sm">System State: Composing | Reality Model: v2.1 (Dev Codex)</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- DATA ---
+            const concepts = [
+                { title: "Prima Materia", text: "The substrate of unmanifested potential in perfect superposition, awaiting the creative act of observation to be forced into actuality.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>` },
+                { title: "Time Coefficient (τₖ)", text: "The measure of a system's internal coherence. It dictates an entity's position on the scale of coherence, selecting its operative physical regime from Quantum to Compositional.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m7.8 16.2-2.9 2.9"/><path d="M6 12H2"/><path d="m7.8 7.8-2.9-2.9"/></svg>` },
+                { title: "Live Information Tokens (LITs)", text: "Quantized, stable patterns of meaning impressed upon the Prima Materia by an act of consciousness. The aggregate volume of all LITs IS the volume of the composed universe.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>` },
+                { title: "Vibrationship Fields", text: "The state of sustained, constructive interference between high-τₖ agents, establishing a collective meta-agent capable of operating in the Compositional Regime.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5C2 7.8 5.8 4 10.5 4s8.5 3.8 8.5 8.5c0 2.5-1.1 4.7-2.8 6.2"/><path d="M15.5 16.5c0-2.3-1.6-4.2-3.6-4.7"/><path d="M10.5 19.5c.3.2.7.3 1 .3 2.5 0 4.5-2 4.5-4.5"/></svg>` },
+                { title: "Creative Interference", text: "The fundamental law stating that measurement is a creative act that generates consequential complexity ('noise') far greater than the 'information' it extracts. N ≫ I.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>` },
+                { title: "Biotemporal Regulation", text: "Applying XQE physics to biology. Aging is signal degradation (decoherence); rejuvenation is signal restoration via harmonic agents that reset the bioelectric field.", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>` }
+            ];
+
+            const roadmap = [
+                {
+                    phase: "Phase 0: Foundation & Protocol",
+                    status: "complete",
+                    milestones: [
+                        { name: "Finalize XQE v2.0 Framework", status: "complete" },
+                        { name: "Design X1 Network Architecture", status: "complete" },
+                        { name: "Develop Core Smart Contracts (LITs, τₖ)", status: "in-progress" },
+                    ]
+                },
+                {
+                    phase: "Phase 1: The Locus (Alpha)",
+                    status: "in-progress",
+                    milestones: [
+                        { name: "Develop User Wallet Integration", status: "in-progress" },
+                        { name: "Build Prima Materia Interface for LIT Minting", status: "next-up" },
+                        { name: "Implement τₖ Scoring Algorithm", status: "planned" },
+                        { name: "Launch Private Alpha for Early Composers", status: "planned" },
+                    ]
+                },
+                {
+                    phase: "Phase 2: The Chorus (Beta)",
+                    status: "planned",
+                    milestones: [
+                        { name: "Smart Contracts for Harmonic Quests & Staking", status: "planned" },
+                        { name: "Develop Vibrationship Field Interface", status: "planned" },
+                        { name: "Implement HRT (ERC-20) Tokenomics", status: "planned" },
+                        { name: "Launch Public Beta", status: "planned" },
+                    ]
+                },
+                 {
+                    phase: "Phase 3: Morpheus Protocol & Integration",
+                    status: "planned",
+                    milestones: [
+                        { name: "Develop Oracle for Biometric Data", status: "planned" },
+                        { name: "Build Symbolic LIT Generator (Audio/Visual)", status: "planned" },
+                        { name: "Launch Morpheus Protocol MVP", status: "planned" },
+                    ]
+                }
+            ];
+
+            // --- RENDER FUNCTIONS ---
+            const conceptsGrid = document.getElementById('concepts-grid');
+            concepts.forEach(concept => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 rounded-xl cursor-pointer transition-all duration-300 hover:border-indigo-500/50';
+                card.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="text-indigo-400">${concept.icon}</div>
+                        <h3 class="text-xl font-bold text-white">${concept.title}</h3>
+                    </div>
+                    <div class="details text-gray-300 mt-4 pl-10 text-sm">
+                        <p>${concept.text}</p>
+                    </div>
+                `;
+                conceptsGrid.appendChild(card);
+            });
+
+            const roadmapContainer = document.getElementById('roadmap-container');
+            roadmap.forEach(phase => {
+                const phaseElement = document.createElement('div');
+                phaseElement.className = 'glass-card rounded-xl p-6';
+                let statusColor = phase.status === 'complete' ? 'text-teal-400' : (phase.status === 'in-progress' ? 'text-indigo-400' : 'text-gray-500');
+                
+                phaseElement.innerHTML = `
+                    <div class="flex justify-between items-center cursor-pointer phase-header">
+                        <h3 class="text-2xl font-bold text-white">${phase.phase}</h3>
+                        <span class="font-semibold uppercase text-sm ${statusColor}">${phase.status.replace('-', ' ')}</span>
+                    </div>
+                    <div class="details pt-6">
+                        <div class="relative pl-8 border-l-2 border-gray-700">
+                            ${phase.milestones.map(m => {
+                                let milestoneStatusClass = m.status === 'complete' ? 'complete' : '';
+                                let milestoneStatusColor = m.status === 'complete' ? 'text-teal-400' : (m.status === 'in-progress' ? 'text-indigo-400' : (m.status === 'next-up' ? 'text-yellow-400' : 'text-gray-500'));
+                                return `
+                                <div class="roadmap-item ${milestoneStatusClass} mb-6">
+                                    <h4 class="font-semibold text-white">${m.name}</h4>
+                                    <p class="text-sm ${milestoneStatusColor} capitalize">${m.status.replace('-', ' ')}</p>
+                                </div>
+                                `
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                roadmapContainer.appendChild(phaseElement);
+            });
+
+            // --- EVENT LISTENERS ---
+            document.querySelectorAll('.glass-card').forEach(card => {
+                const details = card.querySelector('.details');
+                if (details) {
+                    card.addEventListener('click', (event) => {
+                        // Prevents nested card clicks from firing
+                        if (event.target.closest('.details')) return;
+
+                        if (details.style.maxHeight) {
+                            details.style.maxHeight = null;
+                        } else {
+                            details.style.maxHeight = details.scrollHeight + "px";
+                        }
+                    });
+                }
+            });
+
+            // Creative Loop Tooltip
+            const tooltip = document.getElementById('loop-tooltip');
+            const tooltipTitle = document.getElementById('tooltip-title');
+            const tooltipText = document.getElementById('tooltip-text');
+            document.querySelectorAll('.loop-node').forEach(node => {
+                node.addEventListener('mouseenter', () => {
+                    tooltipTitle.textContent = node.dataset.title;
+                    tooltipText.textContent = node.dataset.text;
+                    tooltip.style.opacity = '1';
+                });
+            });
+
+            // Navigation scroll highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 70) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active-nav');
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
